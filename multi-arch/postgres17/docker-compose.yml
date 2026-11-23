@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:17.5
+    image: postgres:17.12
     container_name: postgresql-17
     command:
       - "postgres"
@@ -13,7 +13,7 @@ services:
       - "-c"
       - "maintenance_work_mem=256MB" # vaacum,create index, alter table, analyze # datasets +100K update to 256MB
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     mem_limit: 2g # total container mem
     shm_size: 1g # /dev/shm (shared mem)
     restart: on-failure
@@ -23,5 +23,10 @@ services:
       - POSTGRES_USER=postgres
       - PGDATA=/var/lib/postgresql/data/pgdata
     volumes:
-      - /Users/wilmertezen/Developer/Data/postgresql17:/var/lib/postgresql/data/pgdata
-  
+      - postgres17_data:/var/lib/postgresql/data
+    
+volumes:
+  postgres17_data:
+    name: postgres17_data
+    
+    
